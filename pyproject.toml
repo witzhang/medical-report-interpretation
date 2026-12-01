@@ -1,0 +1,48 @@
+[project]
+name = "medical-report-interpretation"
+version = "1.3.2"
+description = "把体检报告 PDF（1 份或多年多份）解读成每个数字都能追回页码的报告与行动清单"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "medical-report-interpretation contributors" },
+]
+keywords = [
+    "medical-report",
+    "health-checkup",
+    "pdf",
+    "pymupdf",
+    "chinese-medical",
+    "agent-skill",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "PyMuPDF>=1.23.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+]
+
+[tool.setuptools]
+# 引擎代码在 engine/checkup/ 下；作为独立分发的 skill 包，
+# 不通过 pip 安装为站点包，主要用 pip install -e . 做开发依赖解析。
+packages = ["checkup"]
+
+[tool.setuptools.package-dir]
+checkup = "engine/checkup"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
